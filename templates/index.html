@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>StudyFlow — Learning workspace</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><script defer src="{{ url_for('static', filename='app.js') }}"></script></head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="mark">S</span> StudyFlow</div><p class="muted small">YOUR LEARNING WORKSPACE</p>
+  <button id="new" class="primary">+ New lesson</button>
+  <h2>Lessons</h2><nav id="lessons" aria-label="Saved lessons"></nav>
+  <div class="bottom"><label for="theme">Appearance</label><select id="theme"><option>System</option><option>Light</option><option>Dark</option></select><p class="muted small">Lessons are saved in this browser.</p></div>
+</aside>
+<main>
+  <header><span class="muted small">WORKSPACE / LEARNING</span><button id="delete" class="quiet">Delete lesson</button></header>
+  <section class="intro"><input id="title" aria-label="Lesson title" value="Untitled lesson"><p>Turn learning materials into personalized study experiences.</p></section>
+  <div class="workspace">
+    <section class="panel source-panel"><div class="eyebrow">01 / SOURCE</div><h2>Learning material</h2><p class="muted">Paste notes, upload a document or enter a topic.</p>
+      <label for="kind">Input type</label><select id="kind"><option value="text">Text or document</option><option value="topic">Topic</option></select>
+      <label for="file" id="filelabel" class="upload">Upload PDF or TXT <span>Up to 5 MB · text-based</span><input id="file" type="file" accept=".pdf,.txt"></label>
+      <label for="source">Content</label><textarea id="source" maxlength="24000" placeholder="Paste your learning material here…" rows="9"></textarea><div id="count" class="muted small"></div>
+      <div class="eyebrow settings-heading">02 / PERSONALIZE</div>
+      <label for="language">Learning language</label><select id="language"><option>Auto-detect</option><option>English</option><option>Swedish</option><option>Thai</option><option>German</option><option>French</option><option>Spanish</option><option>Italian</option><option>Portuguese</option><option>Arabic</option><option>Chinese</option><option>Japanese</option><option>Korean</option><option>Other</option></select><input id="otherLanguage" maxlength="60" placeholder="Enter language" hidden>
+      <div class="pair"><div><label for="level">Level</label><select id="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><div><label for="detail">Detail</label><select id="detail"><option>Balanced</option><option>Concise</option><option>Detailed</option></select></div></div>
+      <label for="mode">Knowledge source</label><select id="mode"><option>Hybrid</option><option>Source Only</option><option>AI Knowledge</option></select>
+      <label for="instructions">Custom instructions</label><textarea id="instructions" rows="3" maxlength="1000" placeholder="e.g. Include practical examples"></textarea>
+    </section>
+    <section class="panel output-panel"><div class="eyebrow">03 / LEARN</div><h2>Study tools</h2><div id="tabs" class="tabs" role="group" aria-label="Learning tool"><button data-tool="summary">Summary</button><button data-tool="explanation">Explanation</button><button data-tool="quiz">Quiz</button><button data-tool="flashcards">Flashcards</button></div>
+      <div class="controls"><div id="itemControl" hidden><label for="items">Number of items</label><select id="items"></select></div><div><label for="access">Demo access code</label><input id="access" type="password" autocomplete="off" placeholder="Required for AI"></div><button id="generate" class="primary">Generate</button></div>
+      <p class="notice">Only submit non-confidential material. Generation sends study text to the AI provider. AI output may contain mistakes.</p><div id="status" role="status" aria-live="polite"></div>
+      <div id="result" class="result" aria-live="polite"></div>
+      <div id="exports" class="export" hidden><button data-export="copy">Copy</button><button data-export="md">Markdown</button><button data-export="txt">TXT</button><button data-export="print">PDF / Print</button></div>
+    </section>
+  </div>
+</main>
+</body></html>

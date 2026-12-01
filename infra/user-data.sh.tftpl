@@ -1,0 +1,46 @@
+#!/bin/bash
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y python3-venv git nginx certbot python3-certbot-nginx
+id studyflow >/dev/null 2>&1 || useradd --system --create-home --shell /usr/sbin/nologin studyflow
+git clone '${repo_url}' /opt/studyflow
+python3 -m venv /opt/studyflow/.venv
+/opt/studyflow/.venv/bin/pip install -r /opt/studyflow/requirements.txt
+install -m 0600 -o root -g root /dev/null /etc/studyflow.env
+cat >/etc/systemd/system/studyflow.service <<'UNIT'
+[Unit]
+Description=StudyFlow learning workspace
+After=network.target
+[Service]
+User=studyflow
+Group=studyflow
+WorkingDirectory=/opt/studyflow
+EnvironmentFile=/etc/studyflow.env
+ExecStart=/opt/studyflow/.venv/bin/gunicorn --workers 1 --threads 4 --timeout 120 --bind 127.0.0.1:8000 app:app
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target
+UNIT
+cat >/etc/nginx/sites-available/studyflow <<'NGINX'
+server {
+    listen 80 default_server;
+    server_name _;
+    client_max_body_size 6m;
+    location /api/ { return 403; }
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_read_timeout 120s;
+    }
+}
+NGINX
+test ! -L /etc/nginx/sites-enabled/default || unlink /etc/nginx/sites-enabled/default
+ln -s /etc/nginx/sites-available/studyflow /etc/nginx/sites-enabled/studyflow
+nginx -t
+systemctl daemon-reload
+systemctl enable --now studyflow
+systemctl enable nginx
+systemctl restart nginx
