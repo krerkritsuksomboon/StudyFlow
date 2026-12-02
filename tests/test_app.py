@@ -1,4 +1,5 @@
 import io
+import json
 
 import pytest
 import app as module
@@ -12,6 +13,20 @@ def client(monkeypatch):
 
 
 HEADERS = {'X-Access-Code': 'test-code'}
+
+
+def test_json_mode_request(monkeypatch):
+    monkeypatch.setenv('OPENAI_API_KEY', 'test-placeholder')
+    def fake_open(req, timeout):
+        body = json.loads(req.data)
+        assert body['text']['format']['type'] == 'json_object'
+        assert 'json' in body['input'].lower()
+        response = {'status': 'completed', 'output': [{'content': [
+            {'type': 'output_text', 'text': '{"text":"Example"}'}
+        ]}]}
+        return io.BytesIO(json.dumps(response).encode())
+    monkeypatch.setattr(module, 'urlopen', fake_open)
+    assert module.generate_ai({'tool': 'summary', 'source': 'Python'}) == {'text': 'Example'}
 
 
 def test_index_and_health(client):

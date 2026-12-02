@@ -14,7 +14,7 @@ function el(tag,txt,cls){const node=document.createElement(tag);if(txt!==undefin
 function button(txt,fn){const b=el('button',txt);b.type='button';b.addEventListener('click',fn);return b;}
 function newLesson(){const lesson={...structuredClone(defaults),id:Date.now().toString(36)+Math.random().toString(36).slice(2)};state.lessons.push(lesson);state.active=lesson.id;save();loadLesson();}
 function navigation(){const nav=$('lessons');nav.replaceChildren();for(const l of state.lessons){const b=button(l.title||'Untitled lesson',()=>{state.active=l.id;save();loadLesson();});b.classList.toggle('active',l.id===state.active);nav.append(b);}}
-function updateInputs(){const topic=$('kind').value==='topic';$('filelabel').hidden=topic;$('mode').disabled=topic;$('otherLanguage').hidden=$('language').value!=='Other';$('count').textContent=`${$('source').value.length.toLocaleString()} / 24,000 characters`;}
+function updateInputs(){const topic=$('kind').value==='topic';$('filelabel').hidden=topic;$('mode').disabled=topic;$('mode').value=topic?'AI Knowledge':current().mode;$('topicHint').hidden=!topic;$('otherLanguage').hidden=$('language').value!=='Other';$('count').textContent=`${$('source').value.length.toLocaleString()} / 24,000 characters`;}
 function loadLesson(){if(!current()){newLesson();return;}for(const f of fields)$(f).value=current()[f]??defaults[f];$('file').value='';navigation();updateInputs();status('');resetCards();render();}
 for(const f of fields)$(f).addEventListener('input',()=>{current()[f]=$(f).value;save();if(f==='title')navigation();updateInputs();});
 $('new').addEventListener('click',newLesson);
