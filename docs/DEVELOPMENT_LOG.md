@@ -19,3 +19,12 @@ Next: configure the API key privately, test the four tools with a non-confidenti
 - All 17 automated tests passed; the JavaScript syntax check passed and Flask returned HTTP 200 for the updated page and assets. Visual browser retesting is pending.
 
 Next: verify the refined interface, publish the repository and prepare AWS deployment.
+
+## 2026-12-03 — Cloud deployment and final smoke test
+
+- Published the GitHub repository after resolving an authentication conflict with the correct account and scoped token.
+- Configured Terraform for Stockholm, reviewed and applied a plan containing two additions and no changes or deletions.
+- Verified cloud-init completion and running Gunicorn and Nginx services.
+- Configured server-side environment variables, installed Certbot 5.10.0, issued a short-lived IP certificate and configured Nginx for HTTPS.
+- Confirmed online generation for all four tools through the student's tests. Certbot simulated renewal successfully. Both the older package timer and the new snap timer were present.
+- Updated report, QA and deployment documentation. Video recording remains pending.

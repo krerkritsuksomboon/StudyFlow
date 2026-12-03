@@ -26,7 +26,7 @@ python -m pytest -q
 node --check static/app.js
 ```
 
-The tests mock the AI provider, so they do not consume API credit. A separate live AI smoke test is required.
+The tests mock the AI provider, so they do not consume API credit. All 17 tests passed. Live AI generation was also confirmed locally and on the deployed application.
 
 ## Architecture
 
@@ -45,4 +45,4 @@ Generation accepts `tool`, `source`, `kind`, `language`, `level`, `detail`, `mod
 
 ## AWS Level 3
 
-See `docs/DEPLOYMENT.md`. Deployment remains pending until the student's AWS account, repository URL, network parameters and HTTPS configuration are confirmed.
+The application was deployed to EC2 using Terraform and Bash user-data. Demo: https://16.171.54.19 (availability depends on the running instance and certificate). See the [deployment guide](docs/DEPLOYMENT.md), [project report](docs/PROJECT_REPORT.md), [QA report](docs/QA.md) and [development log](docs/DEVELOPMENT_LOG.md).
